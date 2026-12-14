@@ -1,0 +1,307 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  /* 缓动节奏（Apple-spec ease-out cubic + IBM Carbon "productive" 速度 */
+  :root {
+    --ease-out: cubic-bezier(.22, .61, .36, 1);
+    --ease-out-back: cubic-bezier(.34, 1.36, .64, 1);
+    --dur-fast: 120ms;     /* hover / focus / 状态切换 */
+    --dur-base: 200ms;     /* tab 切 / list mount / underline 滑动 */
+    --dur-slow: 320ms;     /* modal scale+fade / count-up 收尾 */
+    --clay: #0758BF;       /* 焦点环引用 */
+    --r-btn: 6px; --r-card: 8px; --r-bubble: 10px; --r-lg: 12px;
+
+    /* ── 语义变量（默认=亮色值；暗色覆写见下方 .dark 工具类块）─ */
+    --paper: #F4F6FA;
+    --text: #182131; --text-2: #29374B; --text-3: #45536A;
+    --muted: #50617A; --faint: #5E6A81;
+    --surface: #FFFFFF; --surface-2: #EDF1F7; --surface-3: #E4EAF3;
+    --border: #D9E1ED; --border-strong: #A5B1C3; --border-subtle: #E3E8F0;
+  }
+
+  html, body, #root { height: 100%; }
+  html { scroll-behavior: smooth; overflow-x: hidden; }
+  body {
+    @apply bg-paper text-text font-sans antialiased;
+    font-size: 15px; line-height: 1.6;
+    font-kerning: normal;
+    text-rendering: optimizeLegibility;
+  }
+  ::selection { background: rgba(7,88,191,.18); }
+
+  /* 全局微交互节奏 · 克制精准 */
+  button:not(:disabled),
+  [role="button"],
+  a[href],
+  [class*="hover:bg-"],
+  [class*="hover:border-"],
+  [class*="hover:text-"] {
+    transition:
+      background-color var(--dur-fast) var(--ease-out),
+      border-color var(--dur-fast) var(--ease-out),
+      color var(--dur-fast) var(--ease-out),
+      box-shadow var(--dur-fast) var(--ease-out),
+      transform var(--dur-fast) var(--ease-out),
+      opacity var(--dur-fast) var(--ease-out);
+  }
+  button:not(:disabled):active { transform: scale(.985); }
+
+  :focus-visible {
+    outline: 2px solid rgba(7, 88, 191, .55);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+
+  /* ── 全局原生控件规范（Select / Checkbox / Scrollbar / Autofill） ──────── */
+  select {
+    appearance: none;
+    -webkit-appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%2357564F' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+    background-position: right 0.55rem center;
+    background-repeat: no-repeat;
+    background-size: 14px 14px;
+    padding-right: 1.85rem !important;
+  }
+  .dark select,
+  [data-theme="dark"] select {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%23B0AEA5' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  }
+  input[type="checkbox"],
+  input[type="radio"] {
+    accent-color: var(--theme-primary);
+  }
+  input:-webkit-autofill,
+  input:-webkit-autofill:hover,
+  input:-webkit-autofill:focus,
+  textarea:-webkit-autofill,
+  select:-webkit-autofill {
+    -webkit-text-fill-color: var(--theme-text) !important;
+    -webkit-box-shadow: 0 0 0 1000px var(--theme-surface) inset !important;
+    transition: background-color 5000s ease-in-out 0s;
+  }
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: var(--theme-border-strong, #A5B1C3);
+    border-radius: 999px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--theme-text-muted, #50617A);
+  }
+
+  /* ── 字体工具类 ────────────────────────────────────────────────────────── */
+  .num-hero {
+    font-family: theme('fontFamily.mono');
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -.02em;
+    line-height: 1;
+  }
+  .eyebrow {
+    font-family: theme('fontFamily.mono');
+    font-size: 11px;
+    line-height: 16px;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+  }
+  .lede {
+    font-family: theme('fontFamily.serif');
+    font-size: 17px;
+    line-height: 1.7;
+    color: theme('colors.text.2');
+    max-width: 64ch;
+  }
+
+  /* ── 原文预览 / 审查右栏批注（功能性，保留原结构，仅换色） ───────────────── */
+  [contenteditable][data-ph]:empty:before { content: attr(data-ph); color: var(--theme-text-muted); }
+  .rich-original table, .annotated-html table { border-collapse: collapse !important; margin: 4px 0; max-width: 100%; width: auto !important; }
+  .rich-original td, .rich-original th,
+  .annotated-html td, .annotated-html th { border: 1px solid var(--theme-border) !important; padding: 2px 6px !important; vertical-align: top; }
+  .rich-original img { max-width: 100%; height: auto; }
+  .rich-original h1 { font-size: 1.25em; font-weight: 600; margin: 8px 0 4px; }
+  .rich-original h2 { font-size: 1.1em; font-weight: 600; margin: 8px 0 4px; }
+  .rich-original h3, .rich-original h4 { font-weight: 600; margin: 6px 0 3px; }
+  .rich-original p { margin: 4px 0; }
+  .rich-original ul, .rich-original ol { margin: 4px 0; padding-left: 1.5em; }
+  .rich-original ul { list-style: disc; }
+  .rich-original ol { list-style: decimal; }
+  .rich-original strong, .rich-original b { font-weight: 600; }
+  .rich-original em, .rich-original i { font-style: italic; }
+  /* 图片占位块：取主题 warning 令牌，三套设计系统 × 亮暗自适应；接入页原文与审查页原文共用 */
+  .rich-original .docx-img-fallback, .annotated-html .docx-img-fallback {
+    display: inline-block; margin: 4px 0; padding: 4px 10px;
+    border: 1px dashed var(--theme-warning); border-radius: var(--theme-radius-sm);
+    background: var(--theme-warning-bg); color: var(--theme-text-2); font-size: 12px; line-height: 1.5;
+  }
+  .annotated-html { font-size: 15px; line-height: 1.75; color: theme('colors.text.DEFAULT'); }
+  .annotated-html p { margin: 6px 0; }
+  .annotated-html ul, .annotated-html ol { margin: 6px 0; padding-left: 1.5em; }
+  .annotated-html ul { list-style: disc; }
+  .annotated-html ol { list-style: decimal; }
+  .annotated-html strong, .annotated-html b { font-weight: 600; }
+
+  .ord-badge {
+    display: inline-flex; align-items: center; justify-content: center;
+    min-width: 1.4em; height: 1.4em; padding: 0 .35em; margin: 0 .15em 0 .05em;
+    border-radius: 999px; font-size: .82em; font-weight: 600; line-height: 1;
+    vertical-align: 1px;
+  }
+  /* 定位分级（升级2）：window/partial=实色+底部虚线（首尾/单端命中推断）；segment/none=淡底+虚线（整段推断，套 tone 色）。
+     如实标注：推断就是推断，不装精确。 */
+  .mark-window { text-decoration: underline dashed currentColor; text-underline-offset: 3px; text-decoration-thickness: 1.5px; }
+  mark.mark-fallback { text-decoration: underline dashed currentColor; text-underline-offset: 3px; }
+  /* 推断定位的淡底：取主题风险色带 token 做 color-mix，三套设计系统 × 亮暗自动适配（不再写死 ClauseLens 色值） */
+  mark.mark-fallback.bg-risk-high-bg { background-color: color-mix(in srgb, var(--theme-danger-bg) 55%, transparent); }
+  mark.mark-fallback.bg-risk-med-bg { background-color: color-mix(in srgb, var(--theme-warning-bg) 55%, transparent); }
+  mark.mark-fallback.bg-risk-low-bg { background-color: color-mix(in srgb, var(--theme-success-bg) 55%, transparent); }
+  /* 同步高亮：点 mark/徽标后持久指示（与 1.5s flash 并存），滚动后仍能找到"当前问题 ↔ 原文"对应 */
+  .mark-active {
+    outline: 2px solid theme('colors.clay.DEFAULT'); outline-offset: 1px;
+    box-shadow: 0 0 0 3px theme('colors.clay.tint');
+    border-radius: 3px;
+  }
+  /* 大文档分段渲染：纯 CSS 跳过屏外块（浏览器保留布局占位，不渲染子树） */
+  .cv-chunk { content-visibility: auto; contain-intrinsic-size: auto 800px; }
+
+  /* ── 跳转高亮 ──────────────────────────────────────────────────────────── */
+  .flash-jump { animation: flashJump 1.4s ease-out; border-radius: 4px; }
+  .fade-up { animation: fadeUpIn var(--dur-base) var(--ease-out) both; }
+  /* fadeUpIn 必须在此写死：tailwind.config 里的同名 keyframes 因 animate-fadeUp 工具类零使用
+     会被生产构建 tree-shake 掉，.fade-up 引空导致 toast/面板/首页 stagger 静默失效。 */
+  @keyframes fadeUpIn {
+    from { opacity: 0; transform: translateY(4px); }
+    to { opacity: 1; transform: none; }
+  }
+  /* 卡片 → 原文跳转的赤陶脉冲：动画期间背景被 pulse 接管，结束释放回标记本色。
+     点选定位模式下目标段在点击瞬间仍是静默锚点（无底色），脉冲即"跳转的同时再高亮"的
+     第一视觉信号，随 React 重渲染接上持久 mark-active。 */
+  @keyframes flashJump {
+    0% { background-color: rgba(7, 88, 191, 0.4); box-shadow: 0 0 0 3px rgba(7, 88, 191, 0.18); }
+    100% { background-color: transparent; box-shadow: none; }
+  }
+
+  /* prefers-reduced-motion */
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.001s !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.001s !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+/* ── 业务组件原语(纯 Tailwind @apply,不引 shadcn) ────────────────────────
+   WS10 收敛：通用原语（btn/card/badge/chip/input/kpi/pager/drill 等）已删除——
+   业务层一律用 ui/ 组件（Button/Input/Badge）或 Tailwind 工具类 + --theme-* 变量；
+   这里只保留域语义类（ink/rim/gate/idb/note，单源无双轨问题）。 */
+@layer components {
+  /* ── AI 状态语法(spec v1.5 §07 · fable5 v3 采纳 · P0) ───────────────────── */
+  /* 认知类别(字形区分,不靠颜色) */
+  .ink-fact { color: theme('colors.text.DEFAULT'); font-variant-numeric: tabular-nums; }
+  .ink-forecast { color: theme('colors.info'); font-style: italic; }
+  .ink-opinion { color: theme('colors.text.2'); }
+  .ink-assumption { color: theme('colors.warning.DEFAULT'); }
+
+  /* 授权边框 · draft→signed 生命线 */
+  .rim-draft { border: 1px dashed theme('colors.border.strong') !important; }
+  .rim-verified { border: 1px solid theme('colors.border.DEFAULT') !important; }
+  .rim-endorsed { border: 1px solid theme('colors.text.3') !important; }
+  .rim-signed { border: 1px solid theme('colors.clay.DEFAULT') !important; }
+  .rim-superseded { border: 1px solid theme('colors.border.subtle') !important; opacity: .55; }
+
+  /* 检核阀标签 */
+  .gate { display: inline-flex; align-items: center; gap: 5px; height: 20px; padding: 0 8px;
+    border-radius: 999px; font-size: 11.5px; font-weight: 600; }
+  .gate.approved { background: theme('colors.success.50'); color: theme('colors.success.DEFAULT'); }
+  .gate.conflict { background: theme('colors.warning.50'); color: theme('colors.warning.700'); }
+  .gate.missing { background: theme('colors.danger.50'); color: theme('colors.danger.DEFAULT'); }
+  .gate.external { background: var(--theme-info-bg); color: var(--theme-info); }
+  .gate.rejected { background: theme('colors.danger.50'); color: theme('colors.danger.DEFAULT'); }
+  .gate.pending { background: theme('colors.surface.2'); color: theme('colors.text.3'); border: 1px solid theme('colors.border.subtle'); }
+
+  /* 数据身份签名 */
+  .idb { display: inline-flex; align-items: center; gap: 5px; height: 20px; padding: 0 8px;
+    border-radius: 5px; font-size: 11.5px; font-weight: 600; }
+  .idb .dot { width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+  .idb.fact { background: theme('colors.success.50'); color: theme('colors.success.DEFAULT'); }
+  .idb.cand { background: theme('colors.warning.50'); color: theme('colors.warning.700'); border: 1px dashed theme('colors.warning.700'); }
+  .idb.fore { background: var(--theme-info-bg); color: var(--theme-info); }
+  .idb.judge { background: color-mix(in srgb, #8A5CA6 18%, transparent); color: #8A5CA6; }
+  .idb.sm { height: 16px; padding: 0 6px; font-size: 10px; border-radius: 4px; }
+
+  /* 危险操作警示条 */
+  .note { display: flex; gap: 12px; padding: 14px 16px; border-radius: 8px;
+    background: theme('colors.surface.2'); border: 1px solid theme('colors.border.DEFAULT'); margin: 16px 0; font-size: 14px; }
+  .note.clay { background: theme('colors.clay.tint'); border-color: transparent; }
+  .note.warn { background: theme('colors.warning.50'); border-color: transparent; }
+}
+
+.dark .shadow-sm, .dark .shadow, .dark .shadow-lg {
+  --tw-shadow-color: rgb(0 0 0 / 0.5);
+}
+::placeholder { color: var(--theme-text-faint); }
+.dark .idb.judge { background-color: #392e4c; color: #d3bce6; }
+
+/* ── 登录页（双栏）──────────
+   token 全用本项目语义变量；<900px 隐藏左舞台转单列。 */
+.loginwrap {
+  min-height: 100dvh; display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(0, .92fr);
+  background: var(--theme-bg); max-width: 1720px; margin-inline: auto;
+  border-inline: 1px solid var(--theme-border-subtle);
+}
+.loginwrap .aside {
+  position: relative; overflow: hidden; isolation: isolate;
+  padding: clamp(36px, 5vh, 64px) clamp(36px, 4.5vw, 84px);
+  border-right: 1px solid var(--theme-border-subtle);
+  display: grid; align-content: space-between; gap: 40px; background: var(--theme-surface-2);
+}
+/* 舞台辉光：低透明赤陶径向光，锚定左下 + 右上 */
+.loginwrap .aside::before {
+  content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background:
+    radial-gradient(52% 44% at 12% 96%, color-mix(in srgb, theme('colors.clay.DEFAULT') 13%, transparent), transparent 70%),
+    radial-gradient(34% 30% at 88% 6%, color-mix(in srgb, theme('colors.clay.DEFAULT') 5%, transparent), transparent 70%);
+}
+.loginwrap .form {
+  padding: clamp(36px, 5vh, 64px) clamp(28px, 3.5vw, 64px);
+  display: grid; grid-template-rows: auto minmax(0, 1fr) auto auto auto;
+  gap: 16px; width: min(520px, 100%); justify-self: center; min-height: 100dvh;
+}
+@media (max-width: 900px) { .loginwrap { grid-template-columns: minmax(0, 1fr); border-inline: 0; } .loginwrap .aside { display: none; } }
+@media (max-width: 640px) { .loginwrap .form, .loginwrap .aside { padding: 32px 22px; } .loginwrap .form { min-height: auto; } }
+
+/* 特性列（左舞台）：编号 + 名目 + 一句话，hairline 分隔 */
+.ringlist { display: grid; }
+.ringlist .it { display: flex; gap: 12px; align-items: baseline; padding: 9px 0; border-top: 1px solid theme('colors.border.subtle'); }
+.ringlist .it:first-child { border-top: 0; }
+.ringlist .ix { font-family: theme('fontFamily.mono'); color: theme('colors.clay.DEFAULT'); font-size: 12px; flex: 0 0 16px; font-variant-numeric: tabular-nums; }
+.ringlist .tt { font-size: 13px; font-weight: 500; min-width: 96px; color: var(--theme-text); }
+.ringlist .dd { font-size: 12px; color: var(--theme-text-muted); }
+
+/* 品牌印：赤陶圆角方块 + 单字 */
+.embermark {
+  display: inline-grid; place-items: center; border-radius: 11px;
+  background: theme('colors.clay.DEFAULT'); color: #fff; font-weight: 700;
+}
+
+/* 入场：错落上升（prefers-reduced-motion 时静止） */
+@keyframes rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+.rise { animation: rise var(--dur-slow) var(--ease-out) both; }
+.rise-1 { animation-delay: 40ms; } .rise-2 { animation-delay: 110ms; } .rise-3 { animation-delay: 180ms; }
+.rise-4 { animation-delay: 250ms; } .rise-5 { animation-delay: 320ms; }
+@media (prefers-reduced-motion: reduce) { .rise { animation: none; } }
+
+/* 审查页窄屏页签：主区（@container 祖先）< 760px 时问题列表 / 原文二选一显示。
+   用原生 @container 而非 Tailwind 的 @max-[]: 变体——后者与 group-data 叠加时不产出规则（构建产物实测为空）。 */
+@container (max-width: 759px) {
+  [data-pane="doc"] > .review-pane-issues { display: none; }
+  [data-pane="issues"] > .review-pane-doc { display: none; }
+}

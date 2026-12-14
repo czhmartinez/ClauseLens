@@ -1,0 +1,74 @@
+/* Community font, bundled locally under SIL OFL 1.1. See public/fonts/atkinson-hyperlegible-next/OFL.txt. */
+@font-face {
+  font-family: "Atkinson Hyperlegible Next";
+  src: url("/fonts/atkinson-hyperlegible-next/AtkinsonHyperlegibleNext-Variable.ttf") format("truetype");
+  font-weight: 200 800;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Atkinson Hyperlegible Next";
+  src: url("/fonts/atkinson-hyperlegible-next/AtkinsonHyperlegibleNext-Italic-Variable.ttf") format("truetype");
+  font-weight: 200 800;
+  font-style: italic;
+  font-display: swap;
+}
+/* One workspace appearance. Use translucency only for the functional layer. */
+:root {
+  --theme-bg:#f4f6fa; --theme-surface:#fff; --theme-surface-2:#edf1f7; --theme-surface-3:#e4eaf3; --theme-elevated:#fff;
+  --theme-text:#182131; --theme-text-2:#29374b; --theme-text-3:#45536a; --theme-text-muted:#50617a; --theme-text-faint:#5e6a81;
+  --theme-primary:#0758bf; --theme-primary-hover:#064694; --theme-primary-on:#fff; --theme-text-on-primary:#fff; --theme-primary-soft:#dfedff;
+  --theme-danger:#a71e2b; --theme-danger-bg:#fef0f1; --theme-danger-line:#eaa9b0;
+  --theme-success:#146749; --theme-success-bg:#e5f4ec; --theme-success-line:#8fc0a9;
+  --theme-warning:#7c4b00; --theme-warning-bg:#fff3d8; --theme-warning-line:#e9cb87;
+  --theme-info:#0758bf; --theme-info-bg:#e9f2ff;
+  --theme-border:#d9e1ed; --theme-border-strong:#a5b1c3; --theme-border-subtle:#e3e8f0;
+  --theme-radius-sm:7px; --theme-radius-md:9px; --theme-radius-lg:12px; --theme-radius-xl:16px; --theme-radius-pill:999px;
+  --theme-shadow-sm:0 1px 2px #192c4a0d;
+  --theme-shadow:0 1px 2px #192c4a0d,0 10px 25px #192c4a10; --theme-shadow-lg:0 14px 42px #192c4a25;
+  --theme-font-sans:"Atkinson Hyperlegible Next","PingFang SC","Microsoft YaHei","Noto Sans CJK SC",system-ui,sans-serif;
+  --theme-font-mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  --theme-ease:cubic-bezier(.2,.7,.3,1); --theme-dur-fast:120ms;
+  --clay:var(--theme-primary); color-scheme:light;
+}
+[data-theme="dark"] {
+  --theme-bg:#151a23; --theme-surface:#202733; --theme-surface-2:#1a222e; --theme-surface-3:#2a3545; --theme-elevated:#252e3b;
+  --theme-text:#edf2fc; --theme-text-2:#d9e3f8; --theme-text-3:#becce4; --theme-text-muted:#aab8ce; --theme-text-faint:#9aabc4;
+  --theme-primary:#8ebcff; --theme-primary-hover:#a7cdff; --theme-primary-on:#061020; --theme-text-on-primary:#061020; --theme-primary-soft:#213c60;
+  --theme-danger:#ffb5bc; --theme-danger-bg:#4b252f; --theme-danger-line:#a35b66;
+  --theme-success:#99e1bf; --theme-success-bg:#1e4537; --theme-success-line:#5f9d86;
+  --theme-warning:#ffd897; --theme-warning-bg:#473820; --theme-warning-line:#a38558;
+  --theme-info:#a4cbff; --theme-info-bg:#243c61;
+  --theme-border:#39465c; --theme-border-strong:#6d7e99; --theme-border-subtle:#313b4d;
+  --theme-shadow-sm:0 1px 3px #0004; --theme-shadow:0 10px 25px #0005; --theme-shadow-lg:0 14px 42px #0008;
+  color-scheme:dark;
+}
+html, body { background:var(--theme-bg); color:var(--theme-text); }
+body, .font-sans, .font-serif, .font-num, .font-mono,
+.num-hero, .eyebrow, .lede, .ringlist .ix {
+  font-family:var(--theme-font-sans);
+}
+:focus-visible {outline:2px solid var(--theme-primary); outline-offset:3px;}
+::selection {background:var(--theme-primary-soft);}
+.apple-toolbar {background:var(--theme-elevated)!important;}
+@supports (backdrop-filter: blur(12px)) {
+  .apple-toolbar {background:color-mix(in srgb,var(--theme-elevated) 92%,transparent)!important;backdrop-filter:saturate(135%) blur(16px);}
+}
+.apple-sidebar nav a {min-height:36px; border-radius:9px;}
+.apple-sidebar nav a[aria-current="page"] {background:var(--theme-primary-soft);color:var(--theme-primary);font-weight:650;}
+.apple-sidebar nav a svg {stroke-width:1.8;}
+.apple-toolbar button {min-width:36px;}
+.apple-toolbar > div {min-width:0;}
+.login-stage .embermark {background:var(--theme-primary);color:var(--theme-primary-on);border-radius:9px;}
+code,pre,kbd,samp {font-family:var(--theme-font-mono);}
+@media (pointer:coarse) {
+  .apple-toolbar button, .apple-sidebar nav a {min-height:44px;}
+}
+@media (prefers-contrast: more), (prefers-reduced-transparency: reduce) {
+  .apple-toolbar {background:var(--theme-elevated)!important;backdrop-filter:none;}
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {scroll-behavior:auto!important;animation-duration: .01ms!important;transition-duration:.01ms!important;}
+}
+.loginwrap .embermark {background:var(--theme-primary);color:var(--theme-primary-on);}
+[data-theme="dark"] .bg-clay {color:var(--theme-primary-on);}

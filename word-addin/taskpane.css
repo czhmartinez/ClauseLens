@@ -1,0 +1,50 @@
+/* ClauseLens 合同审查 · Word 加载项（P2.6，暖米白 + 赤陶主色，与主系统一致） */
+* { box-sizing: border-box; }
+body { margin: 0; font: 14px/1.6 "Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;
+  background:#FAF9F5; color:#141413; }
+#app { display:flex; flex-direction:column; min-height:100vh; }
+.hd { background:#1C2027; color:#F2F4F7; padding:12px 14px; }
+.hd-title { font-weight:600; font-size:14px; letter-spacing:.03em; }
+.hd-sub { font-size:11px; color:#7E8593; letter-spacing:.08em; text-transform:uppercase; margin-top:2px; }
+.view { padding:14px; display:flex; flex-direction:column; gap:10px; }
+.hidden { display:none !important; }
+.field label { display:block; font-size:12px; color:#57564F; margin-bottom:4px; }
+.field input, .sel { width:100%; height:32px; padding:0 10px; font-size:13px; color:#141413;
+  background:#fff; border:1px solid #D6D3C6; border-radius:6px; }
+.btn { height:34px; padding:0 14px; border-radius:6px; border:1px solid transparent;
+  font-size:13px; font-weight:500; cursor:pointer; }
+.btn-primary { background:#D97757; color:#fff; }
+.btn-primary:hover { background:#C15F3C; }
+.btn-ghost { background:transparent; color:#3D3D3A; border-color:#D6D3C6; }
+.btn-ghost:hover { background:#F5F4EE; }
+.row { display:flex; gap:8px; }
+.row.opts { gap:8px; }
+.err { color:#C0392B; font-size:12px; }
+.status { font-size:12px; color:#57564F; min-height:18px; }
+.results { display:flex; flex-direction:column; gap:8px; overflow-y:auto; }
+.card { background:#fff; border:1px solid #E5E2D8; border-left:4px solid #D6D3C6;
+  border-radius:6px; padding:10px 12px; }
+.card.high { border-left-color:#C0392B; }
+.card.med { border-left-color:#C58A2E; }
+.card.low { border-left-color:#788C5D; }
+.card .t { font-weight:600; font-size:13px; }
+.card .lv { font-size:11px; font-weight:600; padding:1px 7px; border-radius:99px; margin-left:6px; }
+.lv.高 { background:#F8E4E0; color:#C0392B; }
+.lv.中 { background:#F6ECD6; color:#9C6C22; }
+.lv.低 { background:#E9EEE0; color:#5B7B45; }
+.lv.违反 { background:#F8E4E0; color:#C0392B; }
+.lv.需确认 { background:#F6ECD6; color:#9C6C22; }
+.lv.通过 { background:#E9EEE0; color:#5B7B45; }
+.card .d { font-size:12.5px; color:#3D3D3A; margin-top:5px; }
+.card .basis { font-size:11.5px; color:#9C6C22; border-left:2px solid #D97757; padding-left:8px; margin-top:5px; }
+.gate { padding:10px 12px; border-radius:6px; font-size:13px; font-weight:600; margin-bottom:4px; }
+.gate.未通过 { background:#F8E4E0; color:#C0392B; }
+.gate.通过 { background:#E9EEE0; color:#5B7B45; }
+.gate.通过但需确认 { background:#F6ECD6; color:#9C6C22; }
+.empty { text-align:center; color:#73726B; padding:24px 10px; font-size:13px; }
+.sec-title { font-size:11px; color:#73726B; letter-spacing:.1em; text-transform:uppercase; margin:6px 0 2px; }
+
+/* Single appearance, with system type, semantic accents and keyboard focus. */
+body { font-family:-apple-system, BlinkMacSystemFont, "PingFang SC", system-ui, sans-serif; background:#f4f6fa; color:#182131; }
+.btn.btn-primary { background:#0758bf; border-color:#0758bf; color:#fff; }
+.btn:focus-visible, input:focus-visible, select:focus-visible { outline:2px solid #0758bf; outline-offset:2px; }

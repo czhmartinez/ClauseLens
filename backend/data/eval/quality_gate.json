@@ -1,0 +1,10 @@
+{
+  "standard": "Illustrative release gates (not a validated organization policy)",
+  "version": "1.0",
+  "metrics": [
+    {"key":"Q1_确定性准确率","name":"Deterministic rule accuracy","op":">=","threshold":0.98,"kind":"hard"},
+    {"key":"Q3_高严重度漏报率","name":"High-severity miss rate","op":"<=","threshold":0,"kind":"hard"},
+    {"key":"Q6_幻觉率","name":"Unsupported citation rate","op":"<=","threshold":0,"kind":"hard"},
+    {"key":"Q8_定位准确率","name":"Evidence location accuracy","op":">=","threshold":0.95,"kind":"target"}
+  ]
+}

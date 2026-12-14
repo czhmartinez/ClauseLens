@@ -1,0 +1,1 @@
+No legal corpus is bundled by default. Administrators can import source-verified official law texts from the applicable jurisdictions. Without evidence or a configured model, mark results as unverified and do not claim legal coverage.

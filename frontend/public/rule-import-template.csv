@@ -1,0 +1,2 @@
+﻿category_id,category_name,rule_id,name,condition,judge_method,severity,remediation
+sample-policy,Sample policy,sample-01,Check signing dates,Confirm the dates are consistent.,Deterministic,Medium,Review the date provisions.

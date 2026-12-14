@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ClauseLens 合同审查</title>
+  <!-- Office.js（Office 加载项运行时；CDN 官方地址） -->
+  <script src="https://appsforoffice.microsoft.com/lib/1/hosted/office.js"></script>
+  <link rel="stylesheet" href="taskpane.css" />
+</head>
+<body>
+<button id="ui-language" type="button" class="btn btn-ghost" aria-label="Switch interface language">English</button>
+  <div id="app">
+    <header class="hd">
+      <div class="hd-title">ClauseLens · 合同审查</div>
+      <div class="hd-sub">双层审查 · 内规优先 + 常规法律</div>
+    </header>
+
+    <!-- 登录态 -->
+    <section id="login-view" class="view">
+      <div class="field"><label>后端地址</label>
+        <input id="api-base" type="text" value="http://127.0.0.1:8008" /></div>
+      <div class="field"><label>用户名</label><input id="u" type="text" value="local-admin" /></div>
+      <div class="field"><label>密码</label><input id="p" type="password" /></div>
+      <button id="login-btn" class="btn btn-primary">连接并登录</button>
+      <div id="login-err" class="err"></div>
+    </section>
+
+    <!-- 主界面 -->
+    <section id="main-view" class="view hidden">
+      <div class="row">
+        <button id="review-btn" class="btn btn-primary">审查当前文档</button>
+        <button id="insert-clause-btn" class="btn btn-ghost">插入标准条款</button>
+      </div>
+      <div class="row">
+        <button id="copy-keyinfo-btn" class="btn btn-ghost" disabled>复制审批要点</button>
+      </div>
+      <div class="row opts">
+        <select id="depth" class="sel"><option value="初筛">业务初筛</option><option value="专家" selected>法务专家</option></select>
+        <select id="sens" class="sel">
+          <option value="一般国内" selected>一般国内</option>
+          <option value="含商业秘密">含商业秘密</option>
+          <option value="涉密">涉密</option>
+          <option value="海外敏感">海外敏感</option>
+        </select>
+      </div>
+      <div id="status" class="status"></div>
+      <div id="results" class="results"></div>
+    </section>
+  </div>
+  <script src="taskpane.js"></script>
+<script src="language.js"></script>
+</body>
+</html>

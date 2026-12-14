@@ -1,0 +1,39 @@
+{
+  "kinds": [
+    {
+      "key": "award",
+      "label": "定标单",
+      "review": true,
+      "filename_keywords": ["定标单", "中标通知书", "Award Notice", "award_notice"],
+      "content_keywords": ["中标通知书", "采购定标单"]
+    },
+    {
+      "key": "review_form",
+      "label": "合同评审表",
+      "review": true,
+      "filename_keywords": ["合同评审表", "合同审批表", "Contract Review Form", "contract_review_form"],
+      "content_keywords": ["合同评审表", "合同审批表"]
+    },
+    {
+      "key": "settlement",
+      "label": "结算单",
+      "review": true,
+      "filename_keywords": ["结算单", "结算确认单", "Settlement Statement", "settlement_statement"],
+      "content_keywords": ["结算确认单", "结算单"]
+    },
+    {
+      "key": "price_list",
+      "label": "价格清单",
+      "review": true,
+      "filename_keywords": ["价格清单", "报价单", "Price List", "price_list"],
+      "content_keywords": ["价格清单", "报价明细"]
+    },
+    {
+      "key": "archive",
+      "label": "仅存档",
+      "review": false,
+      "filename_keywords": [],
+      "content_keywords": []
+    }
+  ]
+}

@@ -1,0 +1,80 @@
+[build-system]
+requires = ["setuptools==79.0.1"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "clauselens-contract-review-backend"
+version = "0.0.1"
+description = "ClauseLens 合同审查与起草 — 后端（FastAPI 单体）"
+readme = "README.md"
+requires-python = ">=3.12.15,<3.13"
+dependencies = [
+  "opentelemetry-sdk==1.45.1",
+  "opentelemetry-exporter-otlp-proto-http==1.45.1",
+
+  "fastapi==0.141.1",
+  "uvicorn[standard]==0.54.0",
+  "pydantic==2.14.1",
+  "pydantic-settings==2.16.1",
+  "httpx==0.28.1",
+  "sqlalchemy==2.1.5",
+  "alembic==1.20.0",
+  "psycopg[binary]==3.3.6",
+  "pgvector==0.5.1",
+  "pyjwt==2.15.1",
+  "python-docx==1.2.0",  # add_comment 写批注需 1.2+
+  "python-multipart==0.0.32",
+  "pymupdf==1.28.2",
+  "openpyxl==3.1.5",          # 附件核对：结算单/价格清单的 Excel 解析
+  "beautifulsoup4==4.15.0",  # HTML 表格还原（粘贴 Word 表格 → 角色: 名称 blocks 给 extractor）
+  "bleach==6.4.0",            # HTML sanitize 白名单（后端 source_html 防御 + 落 original_html）
+  "openai-agents==0.24.0",   # AgentBackend openai_sdk 后端（agent_mode=openai_sdk 时常法/起草/副驾走 agent）
+  "socksio==1.0.0",           # httpx 经 socks5 代理（ALL_PROXY）出网时需要；本机 clash 类代理环境缺它会构造即崩
+  "redis==8.1.0",             # 审查互斥/全站重活闸（SET NX EX）；缺 REDIS_URL 时重活失败关闭
+]
+
+# 生产目标 Python 3.12.15（见 CLAUDE.md）。后续：T4 法条嵌入模型。
+
+[project.optional-dependencies]
+dev = ["pytest==9.0.3"]
+# 图片 OCR（RapidOCR/onnxruntime，跑 PP-OCR 系列 ONNX 模型，本地离线、比 paddlepaddle 轻得多）。
+# 可选：装了即生效，未装自动降级为空（不报错）。仅在需要 OCR 的环境装：pip install -e ".[ocr]"
+# ⚠️ rapidocr 硬依赖 opencv-python（含 GUI）。本组声明 opencv-python-headless 供 dev/无头环境用；
+# 但 pip 仍会为 rapidocr 补装 GUI 版 opencv-python，两者共用 cv2/ 目录、GUI 版覆盖后 import cv2
+# 在 slim/无 GUI 库环境崩（libxcb.so.1 缺失）→ OCR 引擎静默降级为空（线上实测）。
+# → 生产/无头环境的确定性修复在 backend/Dockerfile：装完后显式卸 GUI 版、只留 headless 4.12。
+ocr = ["rapidocr==3.10.0", "onnxruntime==1.31.0", "opencv-python-headless==4.12.0.88", "pillow==13.0.0", "numpy==2.2.6"]
+# 法条语义检索（P0.1）：本地 bge-m3 嵌入（sentence-transformers + torch），涉密不出境（红线2）。
+# 可选：装了即启用语义检索（default_embedder→BGEEmbedder）；未装降级 HashEmbedder（字符 2-gram，
+# 管线连通但非语义）。生产/dev 要语义检索需装：pip install -e ".[law]"（首次运行下载 ~2GB 模型）。
+law = ["sentence-transformers==6.1.0", "torch==2.14.1+cpu"]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["app*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = "-q"
+
+# 覆盖率棘轮：**只许调高，不许调低**。掉线即 CI 红，挡住"顺手删测试"和"加一坨没测的新代码"。
+# 用法：pytest --cov=app --cov-fail-under=$(见下)  —— 阈值写在 CI 与本地命令里，
+# 不塞进 addopts：塞进去的话每次跑单个测试文件都要算全量覆盖率，本地调试会很难受。
+#
+# 2026-09-01 实测基线：88.5%（6841/7734 语句）。
+# 没覆盖到的几乎全是"需要真实外部依赖"的适配层（扫描件 OCR / 天眼查 / agent SDK /
+# BGE 检索）——那些用 mock 补到 100% 只是在断言自己写的 mock，不补。
+[tool.coverage.run]
+source = ["app"]
+omit = [
+    "app/alembic/*",
+    "*/__pycache__/*",
+]
+
+[tool.coverage.report]
+exclude_also = [
+    "if TYPE_CHECKING:",
+    "raise NotImplementedError",
+    "@(abc\\.)?abstractmethod",
+]

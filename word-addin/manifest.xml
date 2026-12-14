@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<!-- ClauseLens 合同审查 · Word 加载项 manifest（P2.6）
+     侧载（sideload）方式：Office 桌面版「插入 → 我的加载项 → 上传我的加载项」选本文件；
+     或共享文件夹目录加载。taskpane 指向 SourceLocation（本地 dev 用 http://localhost:5174，生产改公网 https）。 -->
+<OfficeApp xmlns="http://schemas.microsoft.com/office/appforoffice/1.1"
+           xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+           xsi:type="TaskPaneApp">
+  <Id>3729881a-58ab-40e7-9c8f-a729a8a382c6</Id>
+  <Version>1.0.0.0</Version>
+  <ProviderName>ClauseLens</ProviderName>
+  <DefaultLocale>zh-CN</DefaultLocale>
+  <DisplayName DefaultValue="ClauseLens 合同审查"/>
+  <Description DefaultValue="在 Word 中对当前合同做双层审查（内规优先+常规法律），查看风险并一键插入标准条款。"/>
+  <IconUrl DefaultValue="https://localhost:5174/icon.png"/>
+  <SupportUrl DefaultValue="https://localhost:5174/support.html"/>
+  <AppDomains>
+    <AppDomain>http://localhost:5174</AppDomain>
+    <AppDomain>http://127.0.0.1:8008</AppDomain>
+  </AppDomains>
+  <Hosts>
+    <Host Name="Document"/>
+  </Hosts>
+  <DefaultSettings>
+    <SourceLocation DefaultValue="http://localhost:5174/taskpane.html"/>
+  </DefaultSettings>
+  <Permissions>ReadWriteDocument</Permissions>
+</OfficeApp>

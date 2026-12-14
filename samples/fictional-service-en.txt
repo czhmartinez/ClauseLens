@@ -1,0 +1,13 @@
+Fictional service agreement — example only
+
+1. Parties
+Party A: Sample Customer Ltd. Party B: Example Service Provider Ltd.
+
+2. Scope and price
+The supplier provides a one-time data inventory service. The fee is USD 1,000 excluding applicable taxes.
+
+3. Payment and renewal
+Payment is due 30 days after invoice. This contract does not renew automatically.
+
+4. Signature and effective date
+Effective 15 January 2027. Each party retains one signed copy. No external systems are referenced.
